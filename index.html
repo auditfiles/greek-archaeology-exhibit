@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who holds the sacred</title>
+<meta name="claude:search" content="A digital museum exhibit about religion, ritual and authority in early Greece, laid out like a museum website's long-form story pages. Readers move between article pages for three objects (Minoan horns of consecration, the Toumba building at Lefkandi, and the Temple of Hera at Olympia), a side-by-side comparison, a page on why the sites matter today, and a bibliography with image credits. White editorial layout with breadcrumbs, large photos with captions, key-facts boxes, a timeline and related-story cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a museum website's long-form story page (London Museum, Met essays, British Museum blog)
+   IDEA each exhibit page is a museum article: breadcrumb, title, standfirst, key facts, hero photo, one reading column, related stories
+   PICTURE the real photo or excavation plan as a wide hero with a full museum caption
+   COLOUR white ground, near-black ink, one Aegean blue for links; black footer
+   TYPE Source Serif 4 headlines + Inter text
+   LAYOUT white masthead with wordmark and nav; article column 700px, figures break out to 1000px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#141414,#ececec);--muted:light-dark(#5a5a5a,#a9adb1);--rule:light-dark(#dcdcdc,#33373b);--soft:light-dark(#f3f3f1,#1b1e21);--link:light-dark(#0b5d7a,#7cc4dc);--accent:light-dark(#0b5d7a,#7cc4dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Georgia,"Times New Roman",serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;line-height:1.2;letter-spacing:0;text-wrap:balance;margin:0}
+a{color:var(--link)}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{border-bottom:1px solid var(--rule);padding:0 max(4vw,16px)}
+.mast .in{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px 0}
+.logo{color:var(--ink);text-decoration:none;font-family:"Libre Baskerville",Georgia,serif;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:2px 4px}
+nav a{color:var(--ink);text-decoration:none;font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px;padding:10px 10px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--rule)}
+nav a[aria-current=page]{border-bottom-color:var(--ink)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body.routed .view{display:none}body.routed .view.on{display:block}
+</style>
+<header class="mast"><div class="in">
+  <a class="logo" href="#home">Ritual and Authority in Early Greece</a>
+  <nav aria-label="Exhibit pages">
+    <a href="#home">Home</a><a href="#horns">Horns</a><a href="#lefkandi">Lefkandi</a><a href="#heraion">Temple of Hera</a><a href="#compare">Comparison</a><a href="#today">Why It Matters</a><a href="#sources">Bibliography</a>
+  </nav>
+</div></header>
+
+<style>
+.art{padding:clamp(20px,3vw,40px) max(4vw,16px) 56px}
+.col{max-width:700px;margin:0 auto}
+.wide{max-width:1000px;margin:0 auto}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:22px}
+.crumb a{color:var(--muted)}
+.kick{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:10px}
+.art h1{font-size:clamp(30px,4.4vw,42px);margin-bottom:8px}
+.dek{font-family:"Libre Baskerville",Georgia,serif;font-size:clamp(20px,2.4vw,24px);line-height:1.35;color:var(--ink);margin:0 0 18px}
+.by{font-size:14px;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin-bottom:26px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 28px;background:var(--soft);padding:18px 20px;margin:0 0 28px}
+.keys b{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.keys span{font-size:15px;line-height:1.45}
+figure{margin:0 0 30px}
+.hero img{width:100%;max-height:560px;object-fit:cover;background:#fff}
+.hero.contain img{object-fit:contain;max-height:480px}
+figcaption{font-family:"Source Sans 3",system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px}
+figcaption b{font-weight:400;font-style:italic}
+.art h2{font-size:21px;margin:30px 0 8px}
+.sub{font-style:italic;color:var(--muted);margin:0 0 24px;border-bottom:1px solid var(--rule);padding-bottom:16px}
+.next{border-top:1px solid var(--rule);margin-top:40px;padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px}
+.next a{padding:8px 0}
+.art p{margin:0 0 1.05em}
+.pull{font-family:"Libre Baskerville",Georgia,serif;font-size:clamp(22px,2.6vw,27px);line-height:1.35;border-left:3px solid var(--ink);padding:4px 0 4px 20px;margin:28px 0}
+.pull small{display:block;font-family:"Source Sans 3",system-ui,sans-serif;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.more{border-top:1px solid var(--rule);margin-top:44px;padding-top:24px}
+.more h3{font-size:22px;margin-bottom:14px}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.rel a{color:var(--ink);text-decoration:none}
+.rel img{width:100%;aspect-ratio:3/2;object-fit:cover;background:#fff;margin-bottom:10px}
+.rel .t{font-family:"Libre Baskerville",Georgia,serif;font-weight:600;font-size:19px;line-height:1.25;display:block}
+.rel .s{font-size:14px;color:var(--muted)}
+.rel a:hover .t{text-decoration:underline}
+.rel .noimg{aspect-ratio:3/2;background:var(--soft);display:grid;place-items:center;font-family:"Libre Baskerville",Georgia,serif;font-size:20px;margin-bottom:10px;padding:12px;text-align:center}
+</style>
+
+<main>
+<!-- HOME -->
+<style>
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:6px 0 34px}
+.gal a{color:var(--ink);text-decoration:none}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.gal .t{display:block;font-family:"Libre Baskerville",Georgia,serif;font-size:18px;line-height:1.2;margin-top:10px}
+.gal .s{display:block;font-family:"Source Sans 3",system-ui,sans-serif;font-size:14px;color:var(--muted);line-height:1.45;margin-top:4px}
+.gal .r{display:block;font-size:14px;font-weight:600;color:var(--accent);margin-top:6px}
+.gal a:hover .t{text-decoration:underline}
+.axis{position:relative;height:64px;margin:8px 0 6px}
+.axis .bar{position:absolute;left:0;right:0;top:22px;height:8px;display:flex;overflow:hidden}
+.axis .bar span{display:block;height:100%}
+.axis .lab{position:absolute;top:36px;font-size:13px;color:var(--muted);white-space:nowrap;transform:translateX(-50%)}
+.axis .pin{position:absolute;top:0;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:600;font-size:13px;display:grid;place-items:center}
+.note{font-size:14px;color:var(--muted)}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+@media(max-width:760px){.gal{grid-template-columns:minmax(0,1fr)}.gal a{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:start}.gal .t{margin-top:0}}
+@media(max-width:480px){.axis .lab.hide{display:none}}
+</style>
+<section class="view art" id="home">
+  <div class="col">
+    <h1>Ritual and Authority in Early Greece</h1>
+    <p class="sub">A digital exhibit for AGRS 17A, Fall 2026</p>
+    <p>Every religion needs a place to meet the gods, and someone has to build it and lead what happens there. This exhibit looks at three objects from three periods of early Greek history to ask who controlled sacred space, and what that control gave them.</p>
+    <p><strong>Thesis:</strong> Greek communities used ritual to claim authority, and changes in who controlled sacred space show how ideas about leadership and religious power shifted over time.</p>
+  </div>
+  <div class="wide">
+    <div class="gal">
+      <a href="#horns"><img src="img/horns-knossos.jpg" alt="Large stone horns of consecration at Knossos"><span class="t">1. Horns of Consecration</span><span class="s">Minoan Crete, Bronze Age, c. 1600–1400 BCE</span></a>
+      <a href="#lefkandi"><img src="img/lefkandi-reconstruction.jpg" alt="Reconstruction drawing of the long thatched Toumba building" style="object-fit:contain"><span class="t">2. The Toumba Building at Lefkandi</span><span class="s">Euboea, Early Iron Age, c. 950 BCE</span></a>
+      <a href="#heraion"><img src="img/heraion-olympia.jpg" alt="Ruins of the Temple of Hera at Olympia with a few standing Doric columns"><span class="t">3. The Temple of Hera at Olympia</span><span class="s">Peloponnese, Archaic period, c. 600 BCE</span></a>
+    </div>
+  </div>
+  <div class="col">
+    <p>Start with the <a href="#horns">first object</a>, or go straight to the <a href="#compare">comparison</a> of all three.</p>
+  </div>
+</section>
+
+<!-- OBJECT 1 -->
+<section class="view art" id="horns">
+  <div class="col">
+    <h1>Object 1: Horns of Consecration</h1>
+    <p class="sub">Minoan Crete, Bronze Age (Neopalatial period). Stone or clay.</p>
+  </div>
+  <figure class="wide hero"><img src="img/horns-knossos.jpg" alt="Large stone horns of consecration standing on a wall at the palace of Knossos, with trees behind">
+    <figcaption><b>Horns of consecration, palace of Knossos, Crete.</b> Neopalatial period (c. 1700–1450 BCE), restored and set up at the site in modern times. Photo: AGRS 17A lecture slides.</figcaption></figure>
+  <div class="col">
+    <h2>Physical Characteristics</h2>
+    <p>The horns of consecration are a Minoan symbol, usually shaped as a pair of stylized bull horns and carved in stone or modeled in clay. A stone example from Gournia, now in the Penn Museum, is about 21.5 cm tall (<a href="https://penn.museum/collections/object/248704">Penn Museum</a>). The name is modern: Arthur Evans coined it, reading the shape as ritual equipment based on the horns of sacrificed oxen (Evans 1901).</p>
+    <h2>Archaeological Context</h2>
+    <p>They appear on shrine rooftops, altars, peak sanctuaries, and palace buildings like Knossos, and are often shown in seals and frescoes near people performing rituals (Banou 2008).</p>
+    <h2>Function and Use</h2>
+    <p>Because they consistently appear in sacred settings, they seem to have marked a space or object as holy. Their connection to the bull also links them to animal sacrifice and bull-centered ritual. Banou (2008) offers another reading: using a clay model of the horns from the peak sanctuary at Petsophas, she argues they may have been both a device for tracking the sun and a symbol of the Sun.</p>
+    <h2>Significance</h2>
+    <p>The horns show how early communities defined sacred space and expressed religious ideas through symbols, which we can compare to the temples, altars, and offerings of later periods. Because they also sat on palace buildings, whoever controlled the palace controlled the symbol. In Bronze Age Crete, sacred space and palace power were fused.</p>
+    <div class="next"><a href="#home">← Home</a><a href="#lefkandi">Next: The Toumba Building at Lefkandi →</a></div>
+  </div>
+</section>
+
+<!-- OBJECT 2 -->
+<section class="view art" id="lefkandi">
+  <div class="col">
+    <h1>Object 2: The Toumba Building at Lefkandi</h1>
+    <p class="sub">Lefkandi, Euboea, Early Iron Age, c. 950 BCE. Mudbrick, stone, wood, and thatch.</p>
+  </div>
+  <figure class="wide hero contain"><img src="img/lefkandi-reconstruction.jpg" alt="Cutaway reconstruction drawing of a long thatched building with posts around the outside">
+    <figcaption><b>Toumba building, Lefkandi, c. 950 BCE: reconstruction drawing.</b> The thatched roof and the outer ring of posts that held a veranda. From the excavation report (Popham, Calligas, and Sackett 1993), via AGRS 17A lecture slides.</figcaption></figure>
+  <div class="col">
+    <h2>Physical Characteristics</h2>
+    <p>The Toumba building is a long, apsidal (round-ended) building, about 50 by 13.8 meters, made of mudbrick on stone foundations. Wooden posts down the middle held up a thatched roof, and a row of wooden posts ran around its outside to hold a veranda (Lefkandi Excavations).</p>
+    <h2>Archaeological Context</h2>
+    <p>It came to light after the landowner illegally bulldozed the plot in 1980 (Lefkandi Excavations). Beneath its floor, excavators found two burials. One was a man whose cremated remains had been placed in a bronze amphora. The other was a woman buried with gold jewelry. Four horses were buried in a nearby shaft (Popham, Touloupa, and Sackett 1982). Soon after these burials, the building was deliberately taken down and covered with an earth mound. Later graves were then dug around the mound (Lefkandi Excavations).</p>
+  </div>
+  <figure class="wide"><img src="img/lefkandi-plan.jpg" alt="Excavation plan of the Toumba building showing the apse room, central room with burial shafts, east room, and rows of veranda postholes" style="width:100%;background:#fff">
+    <figcaption><b>Excavation plan of the Toumba building.</b> Find the two burial shafts in the central room, the veranda postholes along both sides, and the strip marked “area completely bulldozed in 1980.” From Popham, Calligas, and Sackett 1993, via AGRS 17A lecture slides.</figcaption></figure>
+  <div class="col">
+    <h2>Function and Use</h2>
+    <p>Lefkandi fits the theme of religion and ritual because it shows ritual centered on a person instead of a god. The burials, the horse sacrifice, and the burying of the building were all ritual acts. Many scholars think the dead man was being honored as a “hero,” a person whose death got special religious treatment (Popham, Touloupa, and Sackett 1982). Antonaccio (1995) questions that label, asking whether this was the leader’s own hall, buried with him, rather than a place of ongoing worship.</p>
+    <h2>Significance</h2>
+    <p>With the palaces gone, this family showed power by owning the ritual, and later graves crowded around the mound to be near it. The building’s long plan with a post colonnade also looks a lot like later Greek temples, such as the Temple of Hera at Olympia.</p>
+    <div class="next"><a href="#horns">← Horns of Consecration</a><a href="#heraion">Next: The Temple of Hera →</a></div>
+  </div>
+</section>
+
+<!-- OBJECT 3 -->
+<section class="view art" id="heraion">
+  <div class="col">
+    <h1>Object 3: The Temple of Hera at Olympia</h1>
+    <p class="sub">Olympia, Archaic period, c. 600 BCE. Stone, Doric order.</p>
+  </div>
+  <figure class="wide hero"><img src="img/heraion-olympia.jpg" alt="Ruins of the Temple of Hera at Olympia: a stone platform, three re-erected Doric columns and the stumps of others">
+    <figcaption><b>Temple of Hera, Olympia, c. 600 BCE, as it stands today.</b> Only the platform, column stumps, and a few re-erected Doric columns survive; the round building behind at left is the later Philippeion.</figcaption></figure>
+  <div class="col">
+    <h2>Physical Characteristics</h2>
+    <p>The Temple of Hera, built around 600 BCE, is located in Olympia, where it sits in the sacred precinct Altis. It is one of the earliest Doric temples in Greece, with columns running all the way around it. Pausanias, visiting in the 2nd century CE, noted that one column in its back room was still oak (Pausanias 5.16), so scholars long believed the colonnade began in wood. Sapirstein (2016) argues that it was originally built from stone, not wood as people once believed. The temple’s irregular columns are from experimentation, which shows that people put a lot of effort into making this a grand place of worship.</p>
+    <h2>Archaeological Context</h2>
+    <p>Olympia had ritual activity as early as the eleventh century BCE, but no large permanent buildings until the Temple of Hera was constructed (Sapirstein 2016).</p>
+    <h2>Function and Use</h2>
+    <p>The Temple of Hera relates to religion and ritual as it shows how rituals were held in ancient Greece. The temple hosted cult statues of Hera and Zeus (Pausanias 5.17). Every fourth year, Pausanias says, a board called the Sixteen Women wove a new robe for Hera and ran the Heraia, footraces for unmarried girls. The Sixteen were chosen from across Elis, two from each of its eight tribes (Pausanias 5.16).</p>
+    <h2>Significance</h2>
+    <p>The size of the structure, coupled with its stone colonnade, shows the massive amount of labor and money used, presenting a community that came together to build this permanent place of worship. The Greeks must have placed an enormous amount of value on worship and religion to be able to put together this temple. Its rituals were also run by representatives of a community, including women, not by one ruler, though Elis still managed the sanctuary and chose who served.</p>
+    <div class="next"><a href="#lefkandi">← The Toumba Building</a><a href="#compare">Next: Comparison →</a></div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<style>
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.pair img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
+.pair .c img{object-fit:contain}
+.tw{overflow-x:auto;margin:10px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+thead th{font-family:"Libre Baskerville",Georgia,serif;font-weight:600;font-size:17px;border-bottom:2px solid var(--ink)}
+tbody th{color:var(--muted);font-weight:600;width:18%}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack th,.stack td{border:0;padding:3px 0}.stack tbody th{width:auto;color:var(--ink);font-family:"Libre Baskerville",Georgia,serif;font-size:18px}.stack td::before{content:attr(data-l) ": ";font-weight:600;color:var(--muted)}}
+</style>
+<section class="view art" id="compare">
+  <div class="col">
+    <h1>Comparing the Three Objects</h1>
+    <p class="sub">What these objects show together about ritual and authority.</p>
+  </div>
+  <div class="wide pair">
+    <figure class="c"><img src="img/lefkandi-reconstruction.jpg" alt="Reconstruction of the Toumba building with posts around the outside">
+      <figcaption><b>Toumba building, Lefkandi, c. 950 BCE.</b> Wooden posts carry a veranda around a long hall. Excavation report, via AGRS 17A lecture slides.</figcaption></figure>
+    <figure><img src="img/heraion-olympia.jpg" alt="Ruins of the Temple of Hera at Olympia">
+      <figcaption><b>Temple of Hera, Olympia, c. 600 BCE.</b> A stone colonnade ran all the way around the building.</figcaption></figure>
+  </div>
+  <div class="col">
+    <h2>Continuity</h2>
+    <p>In all three examples, ritual and power are connected. Each sacred place was made by people who could organize labor and materials, and each one showed that the people behind it had a special connection to the gods.</p>
+    <h2>Change</h2>
+    <p>What changes is who holds that claim. While the horns of consecration marked sacred spaces, the Temple of Hera made the whole building a sacred place, which is the main difference between them. The horns tied holiness to the palace. After the palaces fell, Lefkandi shows authority resting on one leader and his family, honored through a funeral in a long hall ringed by posts. By 600 BCE the Heraion repeats that form in stone, but as a god’s home in a shared sanctuary, with rituals run by the community’s representatives.</p>
+    <h2>What This Says About Greek Society</h2>
+    <p>This shift matches the larger story of these centuries: the collapse of the palace system, the age of local strongmen, and the rise of the <em>polis</em>, the city-state, where shared institutions mattered more than single rulers. Sacred space became a place where a community defined itself, though never equally: Elis controlled Olympia and chose the Sixteen.</p>
+    <p>Lefkandi complicates this pattern. If the temple form grew partly out of honoring powerful humans, the line between ruler, hero, and god was less clear than a simple timeline suggests.</p>
+  </div>
+  <div class="wide tw">
+    <table class="stack">
+      <thead><tr><th></th><th>Horns of consecration</th><th>Toumba building</th><th>Temple of Hera</th></tr></thead>
+      <tbody>
+        <tr><th>Date</th><td>c. 1600–1400 BCE</td><td>c. 950 BCE</td><td>c. 600 BCE</td></tr>
+        <tr><th>Made of</th><td>Stone or clay</td><td>Stone foundations, wood, thatch</td><td>Stone colonnade</td></tr>
+        <tr><th>Set in</th><td>Palaces, shrines, peak sanctuaries, tombs</td><td>A burial ground beside a settlement</td><td>Olympia’s sacred precinct</td></tr>
+        <tr><th>Ritual centers on</th><td>The gods (bull sacrifice or the Sun)</td><td>A dead leader</td><td>Hera and Zeus</td></tr>
+        <tr><th>Who controls it</th><td>Palace elite</td><td>One leading family</td><td>Elis and the Sixteen Women</td></tr>
+              </tbody>
+    </table>
+  </div>
+  <div class="col">
+    <div class="next"><a href="#heraion">← The Temple of Hera</a><a href="#today">Next: Why It Matters →</a></div>
+  </div>
+</section>
+
+<!-- TODAY -->
+<section class="view art" id="today">
+  <div class="col">
+    <h1>Why It Matters Today</h1>
+    <p class="sub">The connection between sacred space and authority did not end in antiquity.</p>
+    <h2>The Olympic Flame</h2>
+    <p>Before each Olympic Games, the flame is lit in front of the Temple of Hera, a ceremony held since 1936 (Hellenic Olympic Committee). Even today, a major international event uses an ancient sacred place to give itself meaning and authority.</p>
+    <h2>Preservation</h2>
+    <p>Preservation matters because meaning comes from context. At Lefkandi, a bulldozer damaged the building before archaeologists could record it (Lefkandi Excavations), and evidence lost that way cannot be dug up again.</p>
+    <h2>Changing Interpretations</h2>
+    <p>Our understanding of these objects also changes over time. Evans’s name for the horns steered how people saw them for a century, and Banou reads the same evidence anew (Banou 2008). Sapirstein overturned a long-repeated story about the Heraion’s wooden columns (Sapirstein 2016). Every new reading depends on sites surviving to be studied again.</p>
+    <p>Across these three objects, control of sacred space shifted from palace rulers, to a single powerful family, to a wider community. In every period, though, controlling ritual was a way to claim authority.</p>
+    <div class="next"><a href="#compare">← Comparison</a><a href="#sources">Next: Bibliography →</a></div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<style>
+.bib{list-style:none;padding:0;margin:0}
+.bib li{padding-left:2em;text-indent:-2em;margin-bottom:12px;overflow-wrap:anywhere;font-size:16px}
+.bib .tag{display:inline-block;text-indent:0;font-size:13px;color:var(--muted);margin-left:6px}
+</style>
+<section class="view art" id="sources">
+  <div class="col">
+    <h1>Bibliography</h1>
+    <p class="sub">Chicago style. In-text citations use author and year.</p>
+    <ul class="bib">
+      <li>Antonaccio, Carla M. “Lefkandi and Homer.” In <em>Homer’s World: Fiction, Tradition, Reality</em>, edited by Øivind Andersen and Matthew Dickie. Papers from the Norwegian Institute at Athens 3. Bergen: Paul Åströms Förlag, 1995. <span class="tag">Object 2</span></li>
+      <li>Banou, Emilia. “Minoan ‘Horns of Consecration’ Revisited: A Symbol of Sun Worship in Palatial and Post-Palatial Crete?” <em>Mediterranean Archaeology and Archaeometry</em> 8, no. 1 (2008): 27–47. <a href="https://grissh.gr/article/589dc620557441958700004c">https://grissh.gr/article/589dc620557441958700004c</a>. <span class="tag">Object 1</span></li>
+      <li>Evans, Arthur J. “The Mycenaean Tree and Pillar Cult and Its Mediterranean Relations.” <em>Journal of Hellenic Studies</em> 21 (1901): 99–204. <span class="tag">Object 1</span></li>
+      <li>Hellenic Olympic Committee. “Lighting of the Olympic Flame.” Accessed December 10, 2026. <a href="https://www.hoc.gr/?p=2378">https://www.hoc.gr/?p=2378</a>. <span class="tag">Why it matters</span></li>
+      <li>Lefkandi Excavations, University of Oxford. “The Protogeometric Building and the Cemetery of Toumba” and project history. Accessed December 10, 2026. <a href="https://lefkandi.classics.ox.ac.uk/">https://lefkandi.classics.ox.ac.uk/</a>. <span class="tag">Object 2</span></li>
+      <li>Pausanias. <em>Description of Greece</em>, Book 5. Translated by W. H. S. Jones and H. A. Ormerod. Loeb Classical Library. London: William Heinemann; New York: G. P. Putnam’s Sons, 1918–1935. Perseus Digital Library. <span class="tag">Object 3</span></li>
+      <li>Penn Museum. “Horns of Consecration (MS4171).” Collections database. Accessed December 10, 2026. <a href="https://penn.museum/collections/object/248704">https://penn.museum/collections/object/248704</a>. <span class="tag">Object 1</span></li>
+      <li>Popham, M. R., P. G. Calligas, and L. H. Sackett, eds. <em>Lefkandi II: The Protogeometric Building at Toumba, Part 2: The Excavation, Architecture and Finds</em>. British School at Athens Supplementary Volume 23. London: British School at Athens, 1993. <span class="tag">Object 2 images</span></li>
+      <li>Popham, Mervyn, E. Touloupa, and L. H. Sackett. “The Hero of Lefkandi.” <em>Antiquity</em> 56 (1982): 169–74. <span class="tag">Object 2</span></li>
+      <li>Sapirstein, Philip. “The Columns of the Heraion at Olympia: Dörpfeld and Early Doric Architecture.” <em>American Journal of Archaeology</em> 120, no. 4 (2016): 565–601. <a href="https://doi.org/10.3764/aja.120.4.0565">https://doi.org/10.3764/aja.120.4.0565</a>. <span class="tag">Object 3</span></li>
+    </ul>
+    <h2 style="font-size:24px;margin:32px 0 12px">Image credits</h2>
+    <ul class="bib">
+      <li>Horns of consecration, Knossos: photograph from AGRS 17A lecture slides, UC Berkeley, Fall 2026.</li>
+      <li>Toumba building plan and reconstruction: from Popham, Calligas, and Sackett 1993, reproduced in AGRS 17A lecture slides, UC Berkeley, Fall 2026.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--rule);color:var(--muted);padding:24px max(4vw,16px) 32px;font-family:"Source Sans 3",system-ui,sans-serif;font-size:14px}
+footer .in{max-width:700px;margin:0 auto}
+footer b{display:block;color:#fff;font-family:"Libre Baskerville",Georgia,serif;font-size:17px;margin-bottom:8px}
+footer a{color:#e8e8e8;display:block;padding:3px 0}
+</style>
+<footer><div class="in">Ritual and Authority in Early Greece. Final project for AGRS 17A: Introduction to the Archaeology of the Greek World, UC Berkeley, Fall 2026. Image credits appear under each picture and in the bibliography.</div></footer>
+
+<script>
+{
+  // true-scale timeline 1700–480 BCE
+  const A=1700,B=480,p=y=>((A-y)/(A-B)*100).toFixed(2)+'%';
+  const ax=document.getElementById('axis');
+  const per=[[1700,1100,'var(--accent)'],[1100,700,'#b08a3e'],[700,480,'var(--muted)']];
+  const pins=[[1500,'1'],[950,'2'],[600,'3']];
+  const labs=[[1700,'1700 BCE',0],[1100,'1100',1],[700,'700',1],[480,'480 BCE',0]];
+  if(ax)ax.innerHTML='<div class="bar">'+per.map(([a,b,c])=>`<span style="width:${((a-b)/(A-B)*100).toFixed(2)}%;background:${c}"></span>`).join('')+'</div>'+
+    pins.map(([y,n])=>`<div class="pin" style="left:${p(y)}">${n}</div>`).join('')+
+    labs.map(([y,t,h])=>`<div class="lab${h?' hide':''}" style="left:${p(y)};${y===A?'transform:none':''}${y===B?';transform:translateX(-100%)':''}">${t}</div>`).join('');
+  // label table cells for the stacked phone layout
+  for(const c of document.querySelectorAll('.stack td')){let i=0,q=c;while(q=q.previousElementSibling)i++;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+  // hash routing between exhibit pages
+  const views=[...document.querySelectorAll('.view')],ids=views.map(v=>v.id);
+  document.body.classList.add('routed');
+  const show=(jump)=>{let h=location.hash.slice(1);if(!ids.includes(h))h='home';
+    views.forEach(v=>v.classList.toggle('on',v.id===h));
+    document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'page':'false'));
+    if(jump)window.scrollTo(0,0);};
+  addEventListener('hashchange',()=>show(true));show(false);
+  addEventListener('load',()=>{if(location.hash)window.scrollTo(0,0)});
+}
+</script>
+</body>
+</html>
