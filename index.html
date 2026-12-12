@@ -191,11 +191,17 @@ figcaption b{font-weight:400;font-style:italic}
 .pair img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#fff}
 .pair .c img{object-fit:contain}
 .tw{overflow-x:auto;margin:10px 0 8px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
-thead th{font-family:"Libre Baskerville",Georgia,serif;font-weight:600;font-size:17px;border-bottom:2px solid var(--ink)}
-tbody th{color:var(--muted);font-weight:600;width:18%}
-@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack th,.stack td{border:0;padding:3px 0}.stack tbody th{width:auto;color:var(--ink);font-family:"Libre Baskerville",Georgia,serif;font-size:18px}.stack td::before{content:attr(data-l) ": ";font-weight:600;color:var(--muted)}}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.5;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+caption{caption-side:top;text-align:left;font-size:15px;margin-bottom:8px}
+caption i{font-style:italic}
+th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;font-weight:400}
+thead th{border-bottom:1px solid var(--ink);padding-top:9px;padding-bottom:8px}
+thead th small{display:block;color:var(--muted);font-size:13.5px}
+tbody th{font-style:italic;width:17%;padding-right:18px}
+tbody tr:first-child th,tbody tr:first-child td{padding-top:10px}
+tbody tr:last-child th,tbody tr:last-child td{padding-bottom:10px}
+.tnote{font-size:13.5px;color:var(--muted);margin-top:6px}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack th,.stack td{border:0;padding:3px 0}.stack tbody th{width:auto;font-size:16px;padding-top:4px}.stack td::before{content:attr(data-l) ": ";color:var(--muted)}.stack thead th small{display:none}}
 </style>
 <section class="view art" id="compare">
   <div class="col">
@@ -219,15 +225,18 @@ tbody th{color:var(--muted);font-weight:600;width:18%}
   </div>
   <div class="wide tw">
     <table class="stack">
-      <thead><tr><th></th><th>Horns of consecration</th><th>Toumba building</th><th>Temple of Hera</th></tr></thead>
+      <caption><i>Table 1.</i> The three objects compared</caption>
+      <thead><tr><th></th><th>Horns of consecration<small>Bronze Age</small></th><th>Toumba building, Lefkandi<small>Early Iron Age</small></th><th>Temple of Hera, Olympia<small>Archaic</small></th></tr></thead>
       <tbody>
         <tr><th>Date</th><td>c. 1600–1400 BCE</td><td>c. 950 BCE</td><td>c. 600 BCE</td></tr>
-        <tr><th>Made of</th><td>Stone or clay</td><td>Stone foundations, wood, thatch</td><td>Stone colonnade</td></tr>
-        <tr><th>Set in</th><td>Palaces, shrines, peak sanctuaries, tombs</td><td>A burial ground beside a settlement</td><td>Olympia’s sacred precinct</td></tr>
-        <tr><th>Ritual centers on</th><td>The gods (bull sacrifice or the Sun)</td><td>A dead leader</td><td>Hera and Zeus</td></tr>
-        <tr><th>Who controls it</th><td>Palace elite</td><td>One leading family</td><td>Elis and the Sixteen Women</td></tr>
-              </tbody>
+        <tr><th>Material</th><td>Stone or clay</td><td>Mudbrick on stone foundations, wooden posts, thatch</td><td>Stone colonnade</td></tr>
+        <tr><th>Found at</th><td>Palaces, shrines, peak sanctuaries, and tombs on Crete</td><td>A burial ground beside the settlement</td><td>The Altis, Olympia’s sacred precinct</td></tr>
+        <tr><th>Focus of ritual</th><td>The gods, possibly through bull sacrifice or the Sun</td><td>A dead leader</td><td>Hera and Zeus</td></tr>
+        <tr><th>Whose space</th><td>Part of a ruler’s palace</td><td>A powerful person’s tomb</td><td>A house for the gods</td></tr>
+        <tr><th>Run by</th><td>The palace</td><td>One leading family</td><td>Elis and the Sixteen Women</td></tr>
+      </tbody>
     </table>
+    <p class="tnote">Dates are approximate. Sources are listed in the bibliography.</p>
   </div>
   <div class="col">
     <div class="next"><a href="#heraion">← The Temple of Hera</a><a href="#today">Next: Why It Matters →</a></div>
@@ -299,7 +308,7 @@ footer a{color:#e8e8e8;display:block;padding:3px 0}
     pins.map(([y,n])=>`<div class="pin" style="left:${p(y)}">${n}</div>`).join('')+
     labs.map(([y,t,h])=>`<div class="lab${h?' hide':''}" style="left:${p(y)};${y===A?'transform:none':''}${y===B?';transform:translateX(-100%)':''}">${t}</div>`).join('');
   // label table cells for the stacked phone layout
-  for(const c of document.querySelectorAll('.stack td')){let i=0,q=c;while(q=q.previousElementSibling)i++;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+  for(const c of document.querySelectorAll('.stack td')){let i=0,q=c;while(q=q.previousElementSibling)i++;const hc=c.closest('table').tHead.rows[0].cells[i];c.dataset.l=hc?(hc.firstChild?.textContent||''):''}
   // hash routing between exhibit pages
   const views=[...document.querySelectorAll('.view')],ids=views.map(v=>v.id);
   document.body.classList.add('routed');
