@@ -1,4 +1,4 @@
-# Ritual and Authority in Early Greece
+# Ritual and Authority in Ancient Greece
 
 Final project for AGRS 17A: Introduction to the Archaeology of the Greek World (UC Berkeley, Fall 2026).
 
